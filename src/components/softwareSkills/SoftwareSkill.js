@@ -14,8 +14,16 @@ export default function SoftwareSkill() {
                 className="software-skill-inline"
                 name={skills.skillName}
               >
-                <i className={skills.fontAwesomeClassname}></i>
-                <p>{skills.skillName}</p>
+                {skills.fontAwesomeClassname ? (
+                  <>
+                    <i className={skills.fontAwesomeClassname}></i>
+                    <p>{skills.skillName}</p>
+                  </>
+                ) : (
+                  <span className="software-skill-label">
+                    {skills.skillName}
+                  </span>
+                )}
               </li>
             );
           })}

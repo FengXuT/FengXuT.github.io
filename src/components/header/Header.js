@@ -25,7 +25,7 @@ function Header() {
           skills: "技能",
           education: "教育",
           coursework: "课程成绩",
-          experience: "经历",
+          experience: "科研",
           projects: "项目",
           achievements: "奖项",
           blogs: "文章",
@@ -37,7 +37,7 @@ function Header() {
           skills: "Skills",
           education: "Education",
           coursework: "Coursework",
-          experience: "Experience",
+          experience: "Research",
           projects: "Projects",
           achievements: "Achievements",
           blogs: "Blogs",
@@ -128,7 +128,9 @@ function Header() {
               type="button"
               className="language-toggle"
               onClick={toggleLanguage}
-              aria-label={language === "en" ? "切换到中文" : "Switch to English"}
+              aria-label={
+                language === "en" ? "切换到中文" : "Switch to English"
+              }
             >
               {language === "en" ? "中文" : "EN"}
             </button>

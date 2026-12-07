@@ -23,28 +23,49 @@ export default function Projects() {
         {projectsSection.projects.map(project => (
           <Fade bottom duration={900} distance="20px" key={project.name.en}>
             <article
-              className={isDark ? "dark-card-mode project-card" : "project-card"}
+              className={
+                isDark ? "dark-card-mode project-card" : "project-card"
+              }
             >
               <div className="project-card-header">
-                <i className={`${project.icon} project-card-icon`} aria-hidden="true"></i>
-                <span className="project-period">{project.period[language]}</span>
+                {project.icon && (
+                  <i
+                    className={`${project.icon} project-card-icon`}
+                    aria-hidden="true"
+                  ></i>
+                )}
+                <span className="project-period">
+                  {project.period[language]}
+                </span>
               </div>
               <h2>{project.name[language]}</h2>
               <p>{project.description[language]}</p>
-              <ul className="project-tags" aria-label={language === "zh" ? "技术栈" : "Technology stack"}>
+              {project.highlights && (
+                <ul className="project-highlights">
+                  {project.highlights.map(item => (
+                    <li key={item.en}>{item[language]}</li>
+                  ))}
+                </ul>
+              )}
+              <ul
+                className="project-tags"
+                aria-label={language === "zh" ? "技术栈" : "Technology stack"}
+              >
                 {project.tags.map(tag => (
                   <li key={tag}>{tag}</li>
                 ))}
               </ul>
-              <a
-                className="project-link"
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {project.linkText[language]}
-                <span aria-hidden="true"> ↗</span>
-              </a>
+              {project.link && (
+                <a
+                  className="project-link"
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {project.linkText[language]}
+                  <span aria-hidden="true"> ↗</span>
+                </a>
+              )}
             </article>
           </Fade>
         ))}

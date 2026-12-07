@@ -17,8 +17,8 @@ const greeting = {
     zh: "你好，我是王天昊"
   },
   subTitle: {
-    en: "I'm a second-year Computer Science undergraduate at Fudan University, interested in natural language processing, agent frameworks, and quantitative finance. I enjoy turning ideas into practical systems and exploring how models, tools, and efficient computing can work together.",
-    zh: "我是复旦大学计算机科学与技术专业大二学生，关注自然语言处理、Agent 框架与量化金融。我喜欢把想法实现为实用系统，并探索模型、工具与高效计算之间的结合。"
+    en: "I'm a second-year Computer Science undergraduate at Fudan University. My interests lie in machine learning and deep learning for quantitative finance, and in combining natural language processing, agent frameworks, and financial research tools. I am currently studying automated factor mining under the guidance of Zenglin Xu and participating in project research.",
+    zh: "我是复旦大学计算机科学与技术专业大二学生，关注机器学习与深度学习算法及其在量化金融中的应用，以及自然语言处理、Agent 框架与金融研究工具的结合。目前在徐增林老师指导下，围绕自动化因子挖掘开展学习与项目研究。"
   },
   resumeLink: "",
   displayGreeting: true
@@ -38,21 +38,21 @@ const socialMediaLinks = {
 const skillsSection = {
   title: {en: "What I work with", zh: "技术与方向"},
   subTitle: {
-    en: "My current toolkit spans systems programming, AI development, and efficient computing.",
-    zh: "目前的技术积累覆盖系统编程、人工智能开发与高效计算。"
+    en: "Python and C/C++ for quantitative research, data analysis, and operator development.",
+    zh: "使用 Python 与 C/C++ 开展量化研究、数据分析和算子开发。"
   },
   skills: [
     {
-      en: "⚡ Building and optimizing custom operators with AscendC",
-      zh: "⚡ 使用 AscendC 开发和优化自定义算子"
+      en: "Developing custom operators with AscendC, including multicore partitioning and vectorized computation.",
+      zh: "使用 AscendC 开发自定义算子，完成多核切分与向量化计算。"
     },
     {
-      en: "⚡ Exploring natural language processing and practical agent frameworks",
-      zh: "⚡ 探索自然语言处理与实用 Agent 框架"
+      en: "Foundational knowledge of machine learning, deep learning, and agent frameworks.",
+      zh: "掌握机器学习、深度学习与 Agent 框架的基本知识。"
     },
     {
-      en: "⚡ Applying Python to data-oriented and quantitative research workflows",
-      zh: "⚡ 使用 Python 开展数据分析与量化研究实践"
+      en: "Factor construction, portfolio backtesting, strategy reproduction, and robustness testing; familiar with basic stock and futures trading rules.",
+      zh: "开展因子构建、组合回测、策略复现与稳健性检验，了解股票及期货市场的基本交易规则。"
     }
   ],
   softwareSkills: [
@@ -60,6 +60,9 @@ const skillsSection = {
     {skillName: "C / C++", fontAwesomeClassname: "fas fa-code"},
     {skillName: "AscendC", fontAwesomeClassname: "fas fa-microchip"},
     {skillName: "PyTorch", fontAwesomeClassname: "fas fa-brain"},
+    {skillName: "pandas", fontAwesomeClassname: ""},
+    {skillName: "NumPy", fontAwesomeClassname: ""},
+    {skillName: "MySQL", fontAwesomeClassname: ""},
     {skillName: "Git", fontAwesomeClassname: "fab fa-git-alt"},
     {skillName: "Linux", fontAwesomeClassname: "fab fa-linux"}
   ],
@@ -79,8 +82,8 @@ const educationInfo = {
       },
       duration: {en: "Sep 2025 — Present", zh: "2025年9月 — 至今"},
       desc: {
-        en: "Second-year undergraduate focusing on natural language processing, agent frameworks, and quantitative finance.",
-        zh: "大二在读，关注自然语言处理、Agent 框架与量化金融。"
+        en: "Second-year undergraduate · GPA: 3.98 / 4.00 · Top 2% in the school (6 / 368).",
+        zh: "大二在读 · GPA：3.98 / 4.00 · 全院前 2%（6 / 368）。"
       }
     }
   ]
@@ -133,6 +136,63 @@ const projectsSection = {
   display: true,
   projects: [
     {
+      name: {
+        en: "quant-reproduction: Factor Research & Strategy Reproduction",
+        zh: "quant-reproduction：自主因子研究与量化复现"
+      },
+      period: {en: "2026", zh: "2026年"},
+      description: {
+        en: "Research into A-share factors and systematic trading strategies, covering factor construction, portfolio backtesting, and robustness testing.",
+        zh: "围绕 A 股因子与系统化交易策略开展研究，覆盖因子构建、组合回测和稳健性检验。"
+      },
+      highlights: [
+        {
+          en: "Constructed a relative-volatility factor on A-share stress days. Across the 2023–2026 out-of-sample period, mean IC was 0.0604 and non-annualized ICIR was 0.452.",
+          zh: "自主构建 A 股承压日相对波动因子；2023–2026 年样本外平均 IC 为 0.0604，未年化 ICIR 为 0.452。"
+        },
+        {
+          en: "Built a Shanghai/Shenzhen main-board stock-selection model combining value, cash-flow quality, stress-day relative volatility, medium-term momentum, and low turnover with equal weights. Selected the top 20% of stocks and rotated capital daily across 20 tranches; out-of-sample annualized return after fees was 13.93%.",
+          zh: "构建沪深主板多因子选股模型，等权合成价值、现金流质量、承压日相对波动、中期动量和低换手信号；选取得分前 20% 的股票，资金分 20 份逐日轮换，样本外策略扣费年化收益为 13.93%。"
+        },
+        {
+          en: "Reproduced AlphaGen's PPO-based formulaic factor search on the CSI 300, including data processing, factor-pool training, and backtesting; compared IC, Rank IC, and trading performance across seven random seeds.",
+          zh: "复现 AlphaGen 基于 PPO 的沪深 300 公式因子搜索，完成数据处理、因子组合训练与回测，比较七组随机种子的 IC、Rank IC 及交易表现。"
+        },
+        {
+          en: "Reproduced Huatai Futures' post-decline stabilization strategy using individual-contract data for signals, execution, and fee accounting; compared four indices and tested 25 parameter combinations.",
+          zh: "复现华泰期货大跌后企稳策略，基于逐合约数据实现信号生成、交易执行与费用核算，开展四指数对比及 25 组参数检验。"
+        }
+      ],
+      tags: ["Python", "pandas", "NumPy", "PPO", "Backtesting"]
+    },
+    {
+      name: {
+        en: "Mathematical Modeling: Microgrid Energy Scheduling",
+        zh: "全国大学生数学建模竞赛：微网购电与储能调度"
+      },
+      period: {en: "Sep 2026", zh: "2026年9月"},
+      description: {
+        en: "Primarily responsible for data processing, mathematical modeling, and Python programming for microgrid electricity purchasing and energy-storage scheduling.",
+        zh: "主要负责数据处理、模型建立与 Python 编程，研究微网购电与储能调度。"
+      },
+      highlights: [
+        {
+          en: "Built quantile forecasting, rolling optimization, and two-stage scenario-planning models.",
+          zh: "构建分位预测、滚动优化与两阶段情景规划模型。"
+        },
+        {
+          en: "Simulated purchasing and storage strategies and evaluated costs. Used historical forecast errors to characterize supply-demand uncertainty and coordinate purchase adjustments with storage decisions across time periods.",
+          zh: "完成购电与储能策略仿真及成本评估，结合历史预测误差刻画供需不确定性，协调购电调整与跨时段储能决策。"
+        }
+      ],
+      tags: [
+        "Python",
+        "Quantile Forecasting",
+        "Rolling Optimization",
+        "Scenario Planning"
+      ]
+    },
+    {
       name: {en: "CANN Operator Challenge", zh: "CANN 算子挑战赛"},
       period: {en: "Jun 2026", zh: "2026年6月"},
       description: {
@@ -168,6 +228,17 @@ const achievementSection = {
   achievementsCards: [
     {
       title: {
+        en: "China Undergraduate Mathematical Contest in Modeling — Third Prize, Shanghai Division",
+        zh: "全国大学生数学建模竞赛上海赛区三等奖"
+      },
+      subtitle: {
+        en: "2026 · Undergraduate division · Shanghai Division",
+        zh: "2026年 · 本科组 · 上海赛区"
+      },
+      footerLink: []
+    },
+    {
+      title: {
         en: "17th Chinese Mathematics Competitions — First Prize",
         zh: "第十七届全国大学生数学竞赛（高教社杯）一等奖"
       },
@@ -199,8 +270,25 @@ const achievementSection = {
   display: true
 };
 
-const techStack = {viewSkillBars: false, experience: [], displayCodersrank: false};
-const workExperiences = {display: false, experience: []};
+const techStack = {
+  viewSkillBars: false,
+  experience: [],
+  displayCodersrank: false
+};
+const workExperiences = {
+  title: {en: "Research Experience", zh: "科研实践"},
+  display: true,
+  experience: [
+    {
+      role: {en: "Research Group Study", zh: "课题组学习"},
+      date: {en: "Sep 2026 — Present", zh: "2026年9月 — 至今"},
+      desc: {
+        en: "Reading literature and studying automated factor mining under the guidance of Zenglin Xu, while participating in project research.",
+        zh: "在徐增林老师指导下，围绕自动化因子挖掘方向开展文献阅读与学习，并参与项目研究。"
+      }
+    }
+  ]
+};
 const openSource = {showGithubProfile: "false", display: true};
 const bigProjects = {projects: [], display: false};
 const blogSection = {blogs: [], displayMediumBlogs: "false", display: false};

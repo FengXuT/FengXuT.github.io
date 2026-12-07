@@ -1,3 +1,28 @@
+@import "../../_globalColor";
+
+.research-entry {
+  border-left: 3px solid $buttonColor;
+  padding: 0.25rem 0 0.25rem 1.5rem;
+}
+
+.research-entry h2 {
+  font-size: 1.4rem;
+  line-height: 1.4;
+  margin: 0.5rem 0;
+}
+
+.research-date,
+.research-description {
+  color: $cardSubtitle;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.research-entry-dark .research-date,
+.research-entry-dark .research-description {
+  color: $subTitle;
+}
+
 .experience-cards-div {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
